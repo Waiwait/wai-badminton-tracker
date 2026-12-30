@@ -4,12 +4,20 @@ from .models import Player, Session, PlayerSession, Court, MatchmakingConfig, Cl
 from django.urls import reverse
 from django.utils.html import format_html
 
+from .views.export_players import build_players_export_response
+
+
 @admin.register(Player)
 class PlayerAdmin(admin.ModelAdmin):
     list_display = ("name", "gender", "mu", "sigma")
     list_filter = ("gender",)
     search_fields = ("name",)
     ordering = ("-mu",)
+    actions = ["export_players_json"]
+
+    @admin.action(description="Export selected players to JSON (for v2)")
+    def export_players_json(self, request, queryset):
+        return build_players_export_response(queryset=queryset)
 
 
 @admin.register(Session)

@@ -1,4 +1,4 @@
-from .views import dashboard, helpers, admin, import_players, session_summary, payments
+from .views import dashboard, helpers, admin, import_players, export_players, session_summary, payments
 from .services import renders
 from django.urls import path
 
@@ -148,6 +148,8 @@ urlpatterns = [
 
     path('import-players/ebadders/', import_players.load_players_page_ebadders, name='import-players-ebadders'),
     path('import-players/superbadders/', import_players.load_players_page_superbadders, name='import-players-superbadders'),
+    path('export-players/', export_players.export_players_page, name='export-players'),
+    path('export-players/download/', export_players.export_players_download, name='export-players-download'),
 
     path("session/<uuid:uuid>/summary/", session_summary.session_summary, name='session_summary'),
 ]
